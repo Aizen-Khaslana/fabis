@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { SquareArrowOutUpRight } from 'lucide-react';
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
@@ -12,9 +13,12 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { useBreadcrumb } from "@/hooks/use-breadcrumb";
+import { useNavigationLoader } from "./navigation-loader";
 
 export function AppHeader() {
   const { breadcrumbs } = useBreadcrumb();
+  const pathname = usePathname();
+  const { startLoading } = useNavigationLoader();
 
   return (
     <header className="sticky top-0 z-30 flex h-[7vh] items-center bg-[#F5FAFF] px-4">
@@ -57,7 +61,15 @@ export function AppHeader() {
             )}
           </div>
         </div>
-        <Link href="/" className="text-text text-sm flex items-center justify-center gap-1.5">
+        <Link
+          href="/"
+          className="text-text text-sm flex items-center justify-center gap-1.5"
+          onClick={() => {
+            if (pathname != "/") {
+              startLoading();
+            }
+          }}
+        >
           <SquareArrowOutUpRight className="size-4" />
           Lihat Web Publik
         </Link>
