@@ -3,10 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu } from "lucide-react";
+import { useNavigationLoader } from "@/components/app-layout/navigation-loader";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const { startLoading } = useNavigationLoader();
 
   const navItems = [
     { label: "Beranda", href: "/" },
@@ -16,14 +20,24 @@ export default function Navbar() {
     { label: "Lokasi", href: "/#location" },
   ];
 
+  const handleNavClick = (href: string) => {
+    setIsOpen(false);
+
+    const targetPath = href.split("#")[0] ?? "/";
+
+    if (pathname !== targetPath) {
+      startLoading();
+    }
+  };
+
   return (
     <nav className="fixed z-50 flex w-screen items-center justify-between bg-white px-16 py-4 shadow-sm max-md:px-4 max-md:py-2.5">
-      <Link href={"/"}>
+      <Link href={"/"} onClick={() => handleNavClick("/")}>
         <Image
           src="/logo-fabis-with-text.jpg"
           width={200}
           height={200}
-          alt=""
+          alt="FABIS Logo"
         />
       </Link>
 
@@ -32,6 +46,7 @@ export default function Navbar() {
           <Link
             key={item.href}
             href={item.href}
+            onClick={() => handleNavClick(item.href)}
             className="font-bricolage transition-all duration-200 hover:font-bold"
           >
             {item.label}
@@ -55,14 +70,15 @@ export default function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              onClick={() => setIsOpen(false)}
+              onClick={() => handleNavClick(item.href)}
               className="font-bricolage transition-all duration-200 hover:font-bold"
             >
               {item.label}
             </Link>
           ))}
           <Link
-            href={"#"}
+            href="https://wa.me/6281211066905"
+            onClick={() => setIsOpen(false)}
             className="font-bricolage bg-dark-greenblue hover:bg-greenblue mt-2 flex cursor-pointer gap-2 rounded-[999] px-8 py-2.5 text-xl text-white inset-shadow-red-100 transition-all duration-200"
           >
             Contact
@@ -73,7 +89,7 @@ export default function Navbar() {
 
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="hidden max-lg:block"
+        className="hidden max-lg:block cursor-pointer"
       >
         <Menu />
       </button>

@@ -1,6 +1,10 @@
-import Image from "next/image"
-import Link from "next/link"
-import { ArrowUpRight, MapPin } from "lucide-react"
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { useNavigationLoader } from "@/components/app-layout/navigation-loader";
 
 const footItems = [
   { label: "Beranda", href: "/"},
@@ -16,6 +20,17 @@ const socmed = [
 ]
 
 export default function Footer() {
+  const pathname = usePathname();
+  const { startLoading } = useNavigationLoader();
+
+  const handleNavClick = (href: string) => {
+    const targetPath = href.split("#")[0] ?? "/";
+
+    if (pathname !== targetPath) {
+      startLoading();
+    }
+  };
+
   return (
     <footer className="min-h-[30vh] flex max-md:flex-col justify-between gap-20 max-md:gap-10 max-lg:px-10 px-20 py-16 rounded-t-[50px] inset-shadow-sm inset-shadow-indigo-200 bg-dark-greenblue">
       <div className="flex flex-col gap-7 flex-3">
@@ -44,6 +59,7 @@ export default function Footer() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => handleNavClick(item.href)}
               className="font-light text-white hover:font-bold duration-200 transition-all">
                 {item.label}
             </Link>
