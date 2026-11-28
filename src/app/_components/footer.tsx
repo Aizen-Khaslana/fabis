@@ -69,7 +69,7 @@ export default function Footer() {
 
       <div className="flex flex-2 justify-between items-center">
         <p className="text-white/90 hidden max-md:block text-sm">
-          © 2025 - FAATHUL BAARI ISLAMIC SCHOOL
+          © 2026 - FAATHUL BAARI ISLAMIC SCHOOL
         </p>
 
         <div className="flex flex-col max-md:hidden justify-between h-full">
