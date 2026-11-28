@@ -10,12 +10,11 @@ interface GithubContentResponse {
   sha: string;
 }
 
-// client
 function getClientConfig(): GithubConfig {
   const username = process.env.NEXT_PUBLIC_GITHUB_USERNAME;
   const repository = process.env.NEXT_PUBLIC_GITHUB_REPOSITORY;
   const branch = process.env.NEXT_PUBLIC_GITHUB_BRANCH ?? "main";
-  const token = process.env.NEXT_PUBLIC_GITHUB_TOKEN;
+  const token = process.env.GITHUB_TOKEN;
 
   if (!username || !repository || !token) {
     throw new Error("Konfigurasi GitHub storage di .env belum lengkap.");

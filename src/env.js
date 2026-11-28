@@ -15,6 +15,7 @@ export const env = createEnv({
     GOOGLE_CLIENT_SECRET: z.string(),
     DATABASE_URL: z.string().url(),
     TURSO_AUTH_TOKEN: z.string(),
+    GITHUB_TOKEN: z.string(),
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
@@ -29,7 +30,6 @@ export const env = createEnv({
     // NEXT_PUBLIC_CLIENTVAR: z.string(),
     NEXT_PUBLIC_GITHUB_USERNAME: z.string(),
     NEXT_PUBLIC_GITHUB_REPOSITORY: z.string(),
-    NEXT_PUBLIC_GITHUB_TOKEN: z.string(),
   },
 
   /**
@@ -44,7 +44,7 @@ export const env = createEnv({
     TURSO_AUTH_TOKEN: process.env.TURSO_AUTH_TOKEN,
     NEXT_PUBLIC_GITHUB_USERNAME: process.env.NEXT_PUBLIC_GITHUB_USERNAME,
     NEXT_PUBLIC_GITHUB_REPOSITORY: process.env.NEXT_PUBLIC_GITHUB_REPOSITORY,
-    NEXT_PUBLIC_GITHUB_TOKEN: process.env.NEXT_PUBLIC_GITHUB_TOKEN,
+    GITHUB_TOKEN: process.env.GITHUB_TOKEN,
     NODE_ENV: process.env.NODE_ENV,
   },
   /**
