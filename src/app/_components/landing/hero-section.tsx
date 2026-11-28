@@ -30,12 +30,14 @@ export default function HeroSection({
     <section className="flex min-h-screen items-center justify-center gap-10 px-18 py-40 max-md:flex-col max-md:px-7 max-md:py-30">
       <div className="flex flex-6 flex-col gap-7 max-md:gap-6">
         <span className="text-dark-orange border-dark-orange w-fit rounded-full border px-3 py-1.5 font-medium">
-          {heroData?.ppdbYear}
+          {heroData?.ppdbYear ?? "PPDB Telah Dibuka!"}
         </span>
         <h1 className="font-bricolage text-dark-greenblue text-7xl font-bold max-md:text-6xl">
           Fathul Baari <br /> Islamic School
         </h1>
-        <p className="text-text text-lg">{heroData?.description}</p>
+        <p className="text-text text-lg">
+          {heroData?.description ?? "Fathul Baari Islamic School hadir untuk membentuk generasi berakhlak mulia, berilmu, dan berprestasi melalui pendidikan berkualitas yang berlandaskan nilai-nilai Islam serta mendukung potensi setiap peserta didik."}
+        </p>
 
         <div className="flex w-fit gap-6 max-md:flex-col max-md:gap-2">
           <Link

@@ -157,7 +157,7 @@ export const facilitySettings = sqliteTable("facility_settings", (d) => ({
     .notNull()
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID()),
-  subtitle: d.text({ mode: "text" }).notNull().default(""),
+  subtitle: d.text({ mode: "text" }).notNull(),
   updatedAt: d
     .integer({ mode: "timestamp" })
     .default(sql`(unixepoch())`)

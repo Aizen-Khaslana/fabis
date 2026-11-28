@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useState } from "react";
-import { Calendar, Pencil, Trash2, Loader2 } from "lucide-react";
+import { Calendar, Pencil, Trash2, Loader2, Newspaper } from "lucide-react";
 import { type InferSelectModel } from "drizzle-orm";
 import { toast } from "sonner";
 import { type news } from "@/server/db/schema";
@@ -34,7 +34,8 @@ export default function NewsSection({
   const [isManageMode, setIsManageMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [isDeleting, setIsDeleting] = useState(false);
-  const isAllSelected = newsList.length > 0 && selectedIds.length === newsList.length;
+  const isAllSelected =
+    newsList.length > 0 && selectedIds.length === newsList.length;
   const { startLoading, stopLoading } = useNavigationLoader();
 
   const toggleSelect = (id: string) => {
@@ -105,7 +106,7 @@ export default function NewsSection({
                 variant="outline"
                 onClick={handleCancelManage}
                 disabled={isDeleting}
-                className="px-5 py-1.5 border-greenblue text-greenblue hover:bg-greenblue/10 hover:text-dark-greenblue rounded-lg cursor-pointer"
+                className="border-greenblue text-greenblue hover:bg-greenblue/10 hover:text-dark-greenblue cursor-pointer rounded-lg px-5 py-1.5"
               >
                 Batalkan
               </Button>
@@ -113,7 +114,7 @@ export default function NewsSection({
               <Button
                 type="button"
                 onClick={() => setIsManageMode(true)}
-                className="px-6 py-1.5 bg-greenblue hover:bg-dark-greenblue inset-shadow-sm inset-shadow-indigo-200 text-white text-lg cursor-pointer"
+                className="bg-greenblue hover:bg-dark-greenblue cursor-pointer px-6 py-1.5 text-lg text-white inset-shadow-sm inset-shadow-indigo-200"
               >
                 Kelola
               </Button>
@@ -126,7 +127,7 @@ export default function NewsSection({
                   startLoading();
                 }
               }}
-              className="text-lg text-dark-greenblue cursor-pointer hover:underline"
+              className="text-dark-greenblue cursor-pointer text-lg hover:underline"
             >
               Lihat Semua
             </Link>
@@ -136,13 +137,13 @@ export default function NewsSection({
 
       {mode !== "latest" && isManageMode && (
         <div className="flex flex-wrap items-center gap-4">
-          <label className="inline-flex items-center gap-2 text-sm text-slate-600 cursor-pointer select-none">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-600 select-none">
             <input
               type="checkbox"
               checked={isAllSelected}
               onChange={handleSelectAll}
               disabled={newsList.length === 0 || isDeleting}
-              className="w-4 h-4 rounded border-slate-300 accent-dark-orange cursor-pointer"
+              className="accent-dark-orange h-4 w-4 cursor-pointer rounded border-slate-300"
             />
             <span>Pilih semua</span>
           </label>
@@ -151,12 +152,12 @@ export default function NewsSection({
             type="button"
             onClick={handleDeleteSelected}
             disabled={selectedIds.length === 0 || isDeleting}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-500 text-red-500 text-xs font-medium hover:bg-red-50 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-500 px-3 py-1.5 text-xs font-medium text-red-500 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isDeleting ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 className="h-3.5 w-3.5" />
             )}
             <span>
               Hapus berita
@@ -166,97 +167,108 @@ export default function NewsSection({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {newsList.map((item) => {
-          const isSelected = selectedIds.includes(item.id);
+      {newsList.length === 0 ? (
+        <div className="flex flex-col items-center justify-center space-y-3 py-6 text-center text-slate-500">
+          <div className="text-greenblue rounded-full bg-slate-100 p-4">
+            <Newspaper className="h-10 w-10" />
+          </div>
+          <p className="text-base font-medium">
+            Belum ada berita yang dibuat, tambah berita terbaru sekarang!
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {newsList.map((item) => {
+            const isSelected = selectedIds.includes(item.id);
 
-          const cardInner = (
-            <>
-              {isManageMode && selectedIds.length === 0 && (
-                <Link
-                  href={`/dashboard/news/${item.id}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
+            const cardInner = (
+              <>
+                {isManageMode && selectedIds.length === 0 && (
+                  <Link
+                    href={`/dashboard/news/${item.id}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
 
-                    if (pathname != `/dashboard/news/${item.id}`) {
-                      startLoading();
+                      if (pathname != `/dashboard/news/${item.id}`) {
+                        startLoading();
+                      }
+                    }}
+                    title="Perbarui berita"
+                    className="text-dark-greenblue absolute top-3 right-3 z-20 rounded-full bg-white/90 p-2 shadow-md transition hover:scale-105 hover:bg-white"
+                  >
+                    <Pencil className="h-4 w-4" />
+                  </Link>
+                )}
+
+                <div className="h-56 w-full overflow-hidden bg-slate-200">
+                  {/* eslint-disable-next-line */}
+                  <img
+                    src={item.coverImage}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between space-y-4 p-6 text-white">
+                  <div className="space-y-2.5">
+                    <h3 className="line-clamp-2 text-xl leading-snug font-bold">
+                      {item.title}
+                    </h3>
+                    <p className="line-clamp-2 text-sm leading-relaxed text-white/90">
+                      {item.teaser}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-2 text-sm font-medium text-white/95">
+                    <Calendar className="h-4 w-4 shrink-0" />
+                    <span>{formatDate(item.createdAt)}</span>
+                  </div>
+                </div>
+              </>
+            );
+
+            if (isManageMode) {
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => toggleSelect(item.id)}
+                  role="checkbox"
+                  aria-checked={isSelected}
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      toggleSelect(item.id);
                     }
                   }}
-                  title="Perbarui berita"
-                  className="absolute top-3 right-3 z-20 p-2 rounded-full bg-white/90 hover:bg-white text-dark-greenblue shadow-md transition hover:scale-105"
+                  className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl bg-[#36B5CA] shadow-md transition-all duration-200 select-none ${
+                    isSelected
+                      ? "border-yellow-mango ring-dark-orange/30 border-2 ring-2"
+                      : "border-2 border-transparent hover:shadow-xl"
+                  }`}
                 >
-                  <Pencil className="w-4 h-4" />
-                </Link>
-              )}
-
-              <div className="w-full h-56 overflow-hidden bg-slate-200">
-                {/* eslint-disable-next-line */}
-                <img
-                  src={item.coverImage}
-                  alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-
-              <div className="flex flex-col flex-1 justify-between p-6 text-white space-y-4">
-                <div className="space-y-2.5">
-                  <h3 className="text-xl font-bold leading-snug line-clamp-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-white/90 leading-relaxed line-clamp-2">
-                    {item.teaser}
-                  </p>
+                  {cardInner}
                 </div>
+              );
+            }
 
-                <div className="flex items-center gap-2 pt-2 text-sm font-medium text-white/95">
-                  <Calendar className="w-4 h-4 shrink-0" />
-                  <span>{formatDate(item.createdAt)}</span>
-                </div>
-              </div>
-            </>
-          );
-
-          if (isManageMode) {
             return (
-              <div
+              <Link
                 key={item.id}
-                onClick={() => toggleSelect(item.id)}
-                role="checkbox"
-                aria-checked={isSelected}
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    toggleSelect(item.id);
+                href={`/dashboard/news/${item.id}`}
+                onClick={() => {
+                  if (pathname !== `/dashboard/news/${item.id}`) {
+                    startLoading();
                   }
                 }}
-                className={`relative group flex flex-col rounded-3xl overflow-hidden shadow-md transition-all duration-200 bg-[#36B5CA] cursor-pointer select-none ${
-                  isSelected
-                    ? "border-2 border-yellow-mango ring-2 ring-dark-orange/30"
-                    : "border-2 border-transparent hover:shadow-xl"
-                }`}
+                className="group relative flex flex-col overflow-hidden rounded-3xl bg-[#36B5CA] shadow-md transition-all duration-300 hover:scale-101 hover:shadow-xl"
               >
                 {cardInner}
-              </div>
+              </Link>
             );
-          }
-
-          return (
-            <Link
-              key={item.id}
-              href={`/dashboard/news/${item.id}`}
-              onClick={() => {
-                if (pathname !== `/dashboard/news/${item.id}`) {
-                  startLoading();
-                }
-              }}
-              className="relative group flex flex-col rounded-3xl overflow-hidden shadow-md hover:shadow-xl hover:scale-101 transition-all duration-300 bg-[#36B5CA]"
-            >
-              {cardInner}
-            </Link>
-          );
-        })}
-      </div>
+          })}
+        </div>
+      )}
     </div>
   );
 }
