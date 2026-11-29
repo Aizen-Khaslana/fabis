@@ -6,7 +6,6 @@ import { Loader2, PlusCircle, Trash2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigationLoader } from "@/components/app-layout/navigation-loader";
 import { Button } from "@/components/ui/button";
-import { uploadFileToGithub } from "@/lib/github-storage";
 
 export interface FacilityData {
   id?: string;
@@ -121,12 +120,14 @@ export default function FacilitySection({
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error("Ukuran gambar maksimal 5MB");
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error("Ukuran gambar maksimal 10MB");
       return;
     }
 
+    const previousUrl = rows[index]?.uploadedImageUrl ?? "";
     const blobUrl = URL.createObjectURL(file);
+
     setRows((prev) =>
       prev.map((row, i) =>
         i === index
@@ -136,24 +137,51 @@ export default function FacilitySection({
     );
 
     try {
-      const cdnUrl = await uploadFileToGithub(file, "facilities");
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("directory", "facilities");
+
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = (await res.json()) as { url?: string; message?: string };
+
+      if (!res.ok || !result.url) {
+        throw new Error(result.message ?? "Gagal mengunggah gambar ke GitHub");
+      }
+
       setRows((prev) =>
         prev.map((row, i) =>
           i === index
-            ? { ...row, uploadedImageUrl: cdnUrl, isUploading: false }
+            ? { ...row, uploadedImageUrl: result.url!, isUploading: false }
             : row,
         ),
       );
       toast.success(`Gambar fasilitas #${index + 1} berhasil diunggah`);
+
+      const initialImage = initialFacilities[index]?.image;
+      if (previousUrl && previousUrl !== initialImage) {
+        fetch("/api/upload", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ imageUrl: previousUrl }),
+        }).catch(console.error);
+      }
     } catch (error) {
       console.error(error);
-      toast.error("Gagal mengunggah gambar ke GitHub");
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Gagal mengunggah gambar ke GitHub",
+      );
       setRows((prev) =>
         prev.map((row, i) =>
           i === index
             ? {
                 ...row,
-                imagePreview: row.uploadedImageUrl || "",
+                imagePreview: previousUrl,
                 isUploading: false,
               }
             : row,
@@ -175,9 +203,7 @@ export default function FacilitySection({
     }
 
     if (isSubtitleOver) {
-      toast.error(
-        `Subjudul section maksimal ${MAX_SECTION_SUBTITLE} karakter`,
-      );
+      toast.error(`Subjudul section maksimal ${MAX_SECTION_SUBTITLE} karakter`);
       return;
     }
 
@@ -522,7 +548,7 @@ export default function FacilitySection({
               Fasilitas Unggulan
             </h4>
             {sectionSubtitle && (
-              <p className="text-text text-xs leading-snug break-words [overflow-wrap:anywhere]">
+              <p className="text-text text-xs leading-snug [overflow-wrap:anywhere] break-words">
                 {sectionSubtitle}
               </p>
             )}
@@ -542,12 +568,12 @@ export default function FacilitySection({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="relative z-10 min-w-0">
                   {item.title && (
-                    <h5 className="font-bricolage text-base font-semibold break-words text-white [overflow-wrap:anywhere]">
+                    <h5 className="font-bricolage text-base font-semibold [overflow-wrap:anywhere] break-words text-white">
                       {item.title}
                     </h5>
                   )}
                   {item.description && (
-                    <p className="line-clamp-2 text-xs font-light break-words text-white/90 [overflow-wrap:anywhere]">
+                    <p className="line-clamp-2 text-xs font-light [overflow-wrap:anywhere] break-words text-white/90">
                       {item.description}
                     </p>
                   )}

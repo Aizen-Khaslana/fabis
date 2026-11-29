@@ -6,7 +6,6 @@ import { Loader2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigationLoader } from "@/components/app-layout/navigation-loader";
 import { Button } from "@/components/ui/button";
-import { uploadFileToGithub } from "@/lib/github-storage";
 
 export interface HeroData {
   id?: string;
@@ -66,23 +65,50 @@ export default function HeroSection({
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error("Ukuran gambar maksimal 5MB");
+    if (file.size > 10 * 1024 * 1024) {
+      toast.error("Ukuran gambar maksimal 10MB");
       return;
     }
 
+    const previousUrl = uploadedImageUrl;
     const blobUrl = URL.createObjectURL(file);
     setImagePreview(blobUrl);
     setIsUploading(true);
 
     try {
-      const cdnUrl = await uploadFileToGithub(file, "hero");
-      setUploadedImageUrl(cdnUrl);
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("directory", "hero");
+
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = (await res.json()) as { url?: string; message?: string };
+
+      if (!res.ok || !result.url) {
+        throw new Error(result.message ?? "Gagal mengunggah gambar ke GitHub");
+      }
+
+      setUploadedImageUrl(result.url);
       toast.success("Gambar utama berhasil diunggah");
+
+      if (previousUrl && previousUrl !== initialData?.heroImage) {
+        fetch("/api/upload", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ imageUrl: previousUrl }),
+        }).catch(console.error);
+      }
     } catch (error) {
       console.error(error);
-      toast.error("Gagal mengunggah gambar ke GitHub");
-      setImagePreview(uploadedImageUrl || "");
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Gagal mengunggah gambar ke GitHub",
+      );
+      setImagePreview(previousUrl || "");
       if (fileInputRef.current) fileInputRef.current.value = "";
     } finally {
       setIsUploading(false);
@@ -344,7 +370,7 @@ export default function HeroSection({
           <div className="grid grid-cols-12 items-center gap-3">
             <div className="col-span-7 flex min-w-0 flex-col gap-2">
               {ppdbYear && (
-                <span className="text-dark-orange border-dark-orange w-fit max-w-full rounded-full border px-2.5 py-0.5 text-[10px] font-medium break-words [overflow-wrap:anywhere]">
+                <span className="text-dark-orange border-dark-orange w-fit max-w-full rounded-full border px-2.5 py-0.5 text-[10px] font-medium [overflow-wrap:anywhere] break-words">
                   {ppdbYear}
                 </span>
               )}
@@ -352,7 +378,7 @@ export default function HeroSection({
                 Fathul Baari <br /> Islamic School
               </h4>
               {description && (
-                <p className="text-text line-clamp-5 text-[11px] leading-relaxed break-words [overflow-wrap:anywhere]">
+                <p className="text-text line-clamp-5 text-[11px] leading-relaxed [overflow-wrap:anywhere] break-words">
                   {description}
                 </p>
               )}
