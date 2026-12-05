@@ -1,3 +1,5 @@
+import "server-only";
+
 interface GithubConfig {
   username: string;
   repository: string;
@@ -10,7 +12,7 @@ interface GithubContentResponse {
   sha: string;
 }
 
-function getClientConfig(): GithubConfig {
+function getServerConfig(): GithubConfig {
   const username = process.env.NEXT_PUBLIC_GITHUB_USERNAME;
   const repository = process.env.NEXT_PUBLIC_GITHUB_REPOSITORY;
   const branch = process.env.NEXT_PUBLIC_GITHUB_BRANCH ?? "main";
@@ -24,12 +26,12 @@ function getClientConfig(): GithubConfig {
 }
 
 function apiUrl(path: string) {
-  const config = getClientConfig();
+  const config = getServerConfig();
   return `https://api.github.com/repos/${config.username}/${config.repository}/contents/${path}`;
 }
 
 function githubHeaders() {
-  const config = getClientConfig();
+  const config = getServerConfig();
   return {
     Accept: "application/vnd.github+json",
     Authorization: `Bearer ${config.token}`,
@@ -49,28 +51,16 @@ export function createGithubFilename(originalName: string): string {
   return `${Date.now()}_${random}${extension ? `.${extension}` : ""}`;
 }
 
-function fileToBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      const base64 = result.split(",")[1];
-      if (!base64) {
-        reject(new Error("Gagal mengonversi file ke base64."));
-        return;
-      }
-      resolve(base64);
-    };
-    reader.onerror = () => reject(new Error("Gagal membaca file gambar."));
-    reader.readAsDataURL(file);
-  });
+async function fileToBase64(file: File): Promise<string> {
+  const arrayBuffer = await file.arrayBuffer();
+  return Buffer.from(arrayBuffer).toString("base64");
 }
 
 export async function uploadFileToGithub(
   file: File,
   directory = "news",
 ): Promise<string> {
-  const config = getClientConfig();
+  const config = getServerConfig();
   const filename = createGithubFilename(file.name);
   const cleanDir = directory.replace(/^\/+|\/+$/g, "");
   const path = cleanDir ? `${cleanDir}/${filename}` : filename;
@@ -95,7 +85,7 @@ export async function uploadFileToGithub(
 }
 
 export async function deleteFileFromGithub(imageUrl: string): Promise<void> {
-  const config = getClientConfig();
+  const config = getServerConfig();
   const prefix = `https://cdn.jsdelivr.net/gh/${config.username}/${config.repository}@${config.branch}/`;
 
   if (!imageUrl.startsWith(prefix)) return;
@@ -107,6 +97,8 @@ export async function deleteFileFromGithub(imageUrl: string): Promise<void> {
     method: "GET",
     headers: githubHeaders(),
   });
+
+  if (response.status === 404) return;
 
   if (!response.ok) {
     const body = await response.text();
