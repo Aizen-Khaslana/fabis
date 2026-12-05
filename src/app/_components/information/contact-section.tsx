@@ -31,10 +31,12 @@ export default function ContactSection({
   const { startLoading, stopLoading } = useNavigationLoader();
 
   const [instagramUrl, setInstagramUrl] = useState(
-    initialData?.instagramUrl ?? "",
+    initialData?.instagramUrl ??
+      "https://www.instagram.com/fathulbaariislamicschool?evlk=MTd1amZ5dmk3YXFtdw==",
   );
   const [facebookUrl, setFacebookUrl] = useState(
-    initialData?.facebookUrl ?? "",
+    initialData?.facebookUrl ??
+      "https://www.facebook.com/fathulbaariislamicschool",
   );
   const [whatsappContactUrl, setWhatsappContactUrl] = useState(
     initialData?.whatsappContactUrl ?? "https://wa.me/6281211066905",
@@ -46,22 +48,23 @@ export default function ContactSection({
     initialData?.operationalHours ?? "07.30 - 16.00 WIB",
   );
   const [officePhone, setOfficePhone] = useState(
-    initialData?.officePhone ?? "(021) 8899-2345",
+    initialData?.officePhone ?? "0812-1106-6905",
   );
   const [officeWhatsapp, setOfficeWhatsapp] = useState(
-    initialData?.officeWhatsapp ?? "0812-3456-7890 (WA)",
+    initialData?.officeWhatsapp ?? "0812-1106-6905 (WA)",
   );
   const [officialEmail, setOfficialEmail] = useState(
-    initialData?.officialEmail ?? "info@fabis.sch.id",
+    initialData?.officialEmail ?? "fathulbaariislamicschool@gmail.com",
   );
   const [ppdbEmail, setPpdbEmail] = useState(
-    initialData?.ppdbEmail ?? "ppdb@fabis.sch.id",
+    initialData?.ppdbEmail ?? "fathulbaariislamicschool@gmail.com",
   );
   const [address, setAddress] = useState(
-    initialData?.address ?? "Jl. Pendidikan Islami No. 12 (Akses Tol 10 Menit)",
+    initialData?.address ??
+      "Jl. Cipedes Tengah No. 98, Cipedes, Sukajadi, Kota Bandung, Jawa Barat.",
   );
   const [mapEmbedUrl, setMapEmbedUrl] = useState(
-    initialData?.mapEmbedUrl ?? "",
+    initialData?.mapEmbedUrl ?? "https://maps.app.goo.gl/ZLhvE9o1mbHLA84H9",
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
 

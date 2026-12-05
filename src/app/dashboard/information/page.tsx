@@ -4,7 +4,6 @@ import HeaderSection from "@/app/_components/information/header-section";
 import HeroSection from "@/app/_components/information/hero-section";
 import FacilitySection from "@/app/_components/information/facility-section";
 import RegistrationSection from "@/app/_components/information/registration-section";
-import ContactSection from "@/app/_components/information/contact-section";
 import { db } from "@/server/db";
 import {
   heroSection,
@@ -12,20 +11,13 @@ import {
   schoolFacilities,
   registrationSettings,
   registrationSteps,
-  contactSettings,
 } from "@/server/db/schema";
 
 export const dynamic = "force-dynamic";
 
 export default async function Information() {
-  const [
-    heroRows,
-    facSettingsRows,
-    facilities,
-    regSettingsRows,
-    regSteps,
-    contactRows,
-  ] = await Promise.all([
+  const [heroRows, facSettingsRows, facilities, regSettingsRows, regSteps] =
+    await Promise.all([
       db.select().from(heroSection).limit(1),
       db.select().from(facilitySettings).limit(1),
       db
@@ -34,7 +26,6 @@ export default async function Information() {
         .orderBy(desc(schoolFacilities.createdAt)),
       db.select().from(registrationSettings).limit(1),
       db.select().from(registrationSteps).orderBy(asc(registrationSteps.order)),
-      db.select().from(contactSettings).limit(1),
     ]);
 
   return (
@@ -60,7 +51,6 @@ export default async function Information() {
           steps: regSteps,
         }}
       />
-      <ContactSection initialData={contactRows[0] ?? null} />
     </div>
   );
 }

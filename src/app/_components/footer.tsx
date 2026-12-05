@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { useNavigationLoader } from "@/components/app-layout/navigation-loader";
-import { api } from "@/trpc/react";
 
 const footItems = [
   { label: "Beranda", href: "/"},
@@ -27,12 +26,18 @@ export default function Footer() {
     }
   };
 
-  const { data: contact } = api.landing.getContactSettings.useQuery();
-
   const socmed = [
-    { src: "/instagram.svg", href: contact?.instagramUrl || "#", label: "Instagram"},
-    { src: "/facebook.svg", href: contact?.facebookUrl || "#", label: "Facebook" },
-  ]
+    {
+      src: "/instagram.svg",
+      href: "https://www.instagram.com/fathulbaariislamicschool?evlk=MTd1amZ5dmk3YXFtdw==",
+      label: "Instagram",
+    },
+    {
+      src: "/facebook.svg",
+      href: "https://www.facebook.com/fathulbaariislamicschool",
+      label: "Facebook",
+    },
+  ];
 
   return (
     <footer className="min-h-[30vh] flex max-md:flex-col justify-between gap-20 max-md:gap-10 max-lg:px-10 px-20 py-16 rounded-t-[50px] inset-shadow-sm inset-shadow-indigo-200 bg-dark-greenblue">
@@ -98,10 +103,15 @@ export default function Footer() {
             ))}
           </div>
 
-          <div className="flex max-md:hidden gap-2 justify-end text-white">
+          <Link
+            href="https://maps.app.goo.gl/ZLhvE9o1mbHLA84H9"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex max-md:hidden gap-2 justify-end text-white hover:underline"
+          >
             <MapPin />
-            Jl. Pendidikan Islami No. 12 (Akses Tol 10 Menit)
-          </div>
+            Jl. Cipedes Tengah No. 98, Cipedes, Sukajadi, Kota Bandung, Jawa Barat.
+          </Link>
         </div>
       </div>
 
