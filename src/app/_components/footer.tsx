@@ -14,11 +14,6 @@ const footItems = [
   { label: "Lokasi", href:"#location"}
 ]
 
-const socmed = [
-  { src: "/instagram.svg", href: "#", label: "Instagram"},
-  { src: "/facebook.svg", href: "#", label: "Facebook" },
-]
-
 export default function Footer() {
   const pathname = usePathname();
   const { startLoading } = useNavigationLoader();
@@ -30,6 +25,19 @@ export default function Footer() {
       startLoading();
     }
   };
+
+  const socmed = [
+    {
+      src: "/instagram.svg",
+      href: "https://www.instagram.com/fathulbaariislamicschool?evlk=MTd1amZ5dmk3YXFtdw==",
+      label: "Instagram",
+    },
+    {
+      src: "/facebook.svg",
+      href: "https://www.facebook.com/fathulbaariislamicschool",
+      label: "Facebook",
+    },
+  ];
 
   return (
     <footer className="min-h-[30vh] flex max-md:flex-col justify-between gap-20 max-md:gap-10 max-lg:px-10 px-20 py-16 rounded-t-[50px] inset-shadow-sm inset-shadow-indigo-200 bg-dark-greenblue">
@@ -78,6 +86,8 @@ export default function Footer() {
               <Link
                 key={item.src}
                 href={item.href}
+                target={item.href !== "#" ? "_blank" : undefined}
+                rel={item.href !== "#" ? "noopener noreferrer" : undefined}
                 className="font-light flex gap-2 text-white hover:font-bold duration-200 transition-all">
                   <Image 
                     src={item.src}
@@ -93,10 +103,15 @@ export default function Footer() {
             ))}
           </div>
 
-          <div className="flex max-md:hidden gap-2 justify-end text-white">
+          <Link
+            href="https://maps.app.goo.gl/ZLhvE9o1mbHLA84H9"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex max-md:hidden gap-2 justify-end text-white hover:underline"
+          >
             <MapPin />
-            Jl. Pendidikan Islami No. 12 (Akses Tol 10 Menit)
-          </div>
+            Jl. Cipedes Tengah No. 98, Cipedes, Sukajadi, Kota Bandung, Jawa Barat.
+          </Link>
         </div>
       </div>
 
@@ -106,6 +121,8 @@ export default function Footer() {
             <Link
               key={item.src}
               href={item.href}
+              target={item.href !== "#" ? "_blank" : undefined}
+              rel={item.href !== "#" ? "noopener noreferrer" : undefined}
               className="font-light flex gap-2 text-white hover:font-bold duration-200 transition-all">
                 <Image 
                   src={item.src}

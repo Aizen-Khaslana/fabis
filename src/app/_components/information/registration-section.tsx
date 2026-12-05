@@ -85,7 +85,7 @@ function formatDateRange(startDate?: string, endDate?: string) {
     : `Selesai ${formatFull(end)}`;
 }
 
-export default function RegistrationSection({
+export default function siliRegistrationSection({
   initialData,
 }: {
   initialData: RegistrationData;

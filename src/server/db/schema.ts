@@ -191,8 +191,18 @@ export const registrationSettings = sqliteTable(
       .notNull()
       .primaryKey()
       .$defaultFn(() => crypto.randomUUID()),
-    pamphletUrl: d.text({ mode: "text" }).notNull().default(""),
-    formUrl: d.text({ mode: "text" }).notNull().default(""),
+    pamphletUrl: d
+      .text({ mode: "text" })
+      .notNull()
+      .default(
+        "https://www.instagram.com/p/Dbj6mfqBjf_/?dmpr=bmlyZndhdWwyYXI3",
+      ),
+    formUrl: d
+      .text({ mode: "text" })
+      .notNull()
+      .default(
+        "https://docs.google.com/forms/d/e/1FAIpQLSfcHqD2z7grqggZxn46Rjone2T0EvLO705-WbZF1WkSLNKzOg/viewform",
+      ),
     updatedAt: d
       .integer({ mode: "timestamp" })
       .default(sql`(unixepoch())`)
@@ -235,3 +245,58 @@ export const news = sqliteTable("news", (d) => ({
     .default(sql`(unixepoch())`)
     .notNull(),
 }));
+
+export const contactSettings = sqliteTable("contact_settings", (d) => ({
+  id: d
+    .text({ length: 255 })
+    .notNull()
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  instagramUrl: d
+    .text({ mode: "text" })
+    .notNull()
+    .default(
+      "https://www.instagram.com/fathulbaariislamicschool?evlk=MTd1amZ5dmk3YXFtdw==",
+    ),
+  facebookUrl: d
+    .text({ mode: "text" })
+    .notNull()
+    .default("https://www.facebook.com/fathulbaariislamicschool"),
+  whatsappContactUrl: d
+    .text({ mode: "text" })
+    .notNull()
+    .default("https://wa.me/6281211066905"),
+  operationalDays: d.text({ length: 100 }).notNull().default("Senin - Sabtu"),
+  operationalHours: d
+    .text({ length: 100 })
+    .notNull()
+    .default("07.30 - 16.00 WIB"),
+  officePhone: d.text({ length: 100 }).notNull().default("0812-1106-6905"),
+  officeWhatsapp: d
+    .text({ length: 100 })
+    .notNull()
+    .default("0812-1106-6905 (WA)"),
+  officialEmail: d
+    .text({ length: 120 })
+    .notNull()
+    .default("fathulbaariislamicschool@gmail.com"),
+  ppdbEmail: d
+    .text({ length: 120 })
+    .notNull()
+    .default("fathulbaariislamicschool@gmail.com"),
+  address: d
+    .text({ mode: "text" })
+    .notNull()
+    .default(
+      "Jl. Cipedes Tengah No. 98, Cipedes, Sukajadi, Kota Bandung, Jawa Barat.",
+    ),
+  mapEmbedUrl: d
+    .text({ mode: "text" })
+    .notNull()
+    .default("https://maps.app.goo.gl/ZLhvE9o1mbHLA84H9"),
+  updatedAt: d
+    .integer({ mode: "timestamp" })
+    .default(sql`(unixepoch())`)
+    .$onUpdate(() => new Date())
+    .notNull(),
+}))
