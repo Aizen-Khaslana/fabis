@@ -235,3 +235,39 @@ export const news = sqliteTable("news", (d) => ({
     .default(sql`(unixepoch())`)
     .notNull(),
 }));
+
+export const contactSettings = sqliteTable("contact_settings", (d) => ({
+  id: d
+    .text({ length: 255 })
+    .notNull()
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  instagramUrl: d.text({ mode: "text" }).notNull().default(""),
+  facebookUrl: d.text({ mode: "text" }).notNull().default(""),
+  whatsappContactUrl: d
+    .text({ mode: "text" })
+    .notNull()
+    .default("https:///wa.me/6281211066905"),
+  operationalDays: d.text({ length: 100 }).notNull().default("Senin - Sabtu"),
+  operationalHours: d
+    .text({ length: 100 })
+    .notNull()
+    .default("07.30 - 16.00 WIB"),
+  officePhone: d.text({ length: 100 }).notNull().default("(021) 8899-2345"),
+  officeWhatsapp: d
+    .text({ length: 100 })
+    .notNull()
+    .default("0812-3456-7890 (WA)"),
+  officialEmail: d.text({ length: 120 }).notNull().default("info@fabis.sch.id"),
+  ppdbEmail: d.text({ length: 120 }).notNull().default("ppdb@fabis.sch.id"),
+  address: d
+    .text({ mode: "text" })
+    .notNull()
+    .default("Jl. Pendidikan Islami No. 12 (Akses Tol 10 Menit)"),
+  mapEmbedUrl: d.text({ mode: "text" }).notNull().default(""),
+  updatedAt: d
+    .integer({ mode: "timestamp" })
+    .default(sql`(unixepoch())`)
+    .$onUpdate(() => new Date())
+    .notNull(),
+}))

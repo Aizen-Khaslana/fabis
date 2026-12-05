@@ -8,6 +8,7 @@ import {
   schoolFacilities,
   registrationSettings,
   registrationSteps,
+  contactSettings
 } from "@/server/db/schema";
 import { deleteFileFromGithub } from "@/lib/github-storage";
 
@@ -84,6 +85,20 @@ const registrationSchema = z.object({
         }),
     )
     .min(1, "Minimal harus ada 1 tahapan pendaftaran"),
+});
+
+const contactSchema = z.object({
+  instagramUrl: urlField.default(""),
+  facebookUrl: urlField.default(""),
+  whatsappContactUrl: urlField.default(""),
+  operationalDays: z.string().trim().min(1, "Hari operasional wajib diisi").max(100),
+  operationalHours: z.string().trim().min(1, "Jam operasional wajib diisi").max(100),
+  officePhone: z.string().trim().min(1, "Telepon kantor wajib diisi").max(100),
+  officeWhatsapp: z.string().trim().max(100).default(""),
+  officialEmail: z.string().trim().min(1, "Surel resmi wajib diisi").max(120),
+  ppdbEmail: z.string().trim().max(120).default(""),
+  address: z.string().trim().min(1, "Alamat sekolah wajib diisi").max(250),
+  mapEmbedUrl: urlField.default(""),
 });
 
 export async function GET() {
@@ -248,9 +263,43 @@ export async function POST(req: Request) {
         })),
       );
 
+      
+
       return NextResponse.json({
         message: "Informasi pendaftaran berhasil disimpan",
       });
+    }
+
+    if (section === "contact") {
+      const parsed = contactSchema.safeParse(payload);
+      if (!parsed.success) {
+        return NextResponse.json(
+          { message: parsed.error.issues[0]?.message ?? "Data tidak valid" },
+          { status: 400 },
+        );
+      }
+
+      const existingContact = await db.select().from(contactSettings).limit(1);
+      if (existingContact[0]) {
+        const [updated] = await db
+          .update(contactSettings)
+          .set(parsed.data)
+          .where(eq(contactSettings.id, existingContact[0].id))
+          .returning();
+        return NextResponse.json({
+          message: "Kontak, lokasi & media sosial berhasil diperbarui",
+          data: updated,
+        });
+      }
+
+      const [created] = await db
+        .insert(contactSettings)
+        .values(parsed.data)
+        .returning();
+      return NextResponse.json(
+        { message: "Kontak, lokasi & media sosial berhasil disimpan", data: created },
+        { status: 201 },
+      );
     }
 
     return NextResponse.json(

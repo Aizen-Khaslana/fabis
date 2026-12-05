@@ -34,7 +34,7 @@ export default function PpdbSection({
   return (
     <section
       id="ppdb"
-      className="flex min-h-screen flex-col gap-4 px-18 py-40 max-md:px-7 max-md:py-30"
+      className="flex scroll-mt-24 flex-col gap-4 px-18 py-12 max-md:px-7 max-md:py-8"
     >
       <div className="flex h-full w-full  items-end justify-between gap-10 max-lg:flex-col max-lg:items-start">
         <div className="flex max-w-160 flex-col gap-4">

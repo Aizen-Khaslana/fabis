@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { useNavigationLoader } from "@/components/app-layout/navigation-loader";
+import { api } from "@/trpc/react";
 
 const footItems = [
   { label: "Beranda", href: "/"},
@@ -12,11 +13,6 @@ const footItems = [
   { label: "Berita", href: "/news"},
   { label: "PPDB", href:"#ppdb"},
   { label: "Lokasi", href:"#location"}
-]
-
-const socmed = [
-  { src: "/instagram.svg", href: "#", label: "Instagram"},
-  { src: "/facebook.svg", href: "#", label: "Facebook" },
 ]
 
 export default function Footer() {
@@ -30,6 +26,13 @@ export default function Footer() {
       startLoading();
     }
   };
+
+  const { data: contact } = api.landing.getContactSettings.useQuery();
+
+  const socmed = [
+    { src: "/instagram.svg", href: contact?.instagramUrl || "#", label: "Instagram"},
+    { src: "/facebook.svg", href: contact?.facebookUrl || "#", label: "Facebook" },
+  ]
 
   return (
     <footer className="min-h-[30vh] flex max-md:flex-col justify-between gap-20 max-md:gap-10 max-lg:px-10 px-20 py-16 rounded-t-[50px] inset-shadow-sm inset-shadow-indigo-200 bg-dark-greenblue">
@@ -78,6 +81,8 @@ export default function Footer() {
               <Link
                 key={item.src}
                 href={item.href}
+                target={item.href !== "#" ? "_blank" : undefined}
+                rel={item.href !== "#" ? "noopener noreferrer" : undefined}
                 className="font-light flex gap-2 text-white hover:font-bold duration-200 transition-all">
                   <Image 
                     src={item.src}
@@ -106,6 +111,8 @@ export default function Footer() {
             <Link
               key={item.src}
               href={item.href}
+              target={item.href !== "#" ? "_blank" : undefined}
+              rel={item.href !== "#" ? "noopener noreferrer" : undefined}
               className="font-light flex gap-2 text-white hover:font-bold duration-200 transition-all">
                 <Image 
                   src={item.src}

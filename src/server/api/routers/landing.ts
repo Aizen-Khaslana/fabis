@@ -7,6 +7,7 @@ import {
   registrationSettings,
   registrationSteps,
   schoolFacilities,
+  contactSettings
 } from "@/server/db/schema";
 
 export const landingRouter = createTRPCRouter({
@@ -48,5 +49,10 @@ export const landingRouter = createTRPCRouter({
     return ctx.db.query.news.findMany({
       orderBy: [desc(news.createdAt)],
     });
+  }),
+
+  getContactSettings: publicProcedure.query(async ({ ctx }) => {
+    const contactData = await ctx.db.query.contactSettings.findFirst();
+    return contactData ?? null;
   }),
 });

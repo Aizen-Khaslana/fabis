@@ -27,7 +27,7 @@ export default function HeroSection({
   console.log(heroData?.heroImage);
 
   return (
-    <section className="flex min-h-screen items-center justify-center gap-10 px-18 py-40 max-md:flex-col max-md:px-7 max-md:py-30">
+    <section className="flex items-center justify-center gap-10 px-18 pt-32 pb-16 max-md:flex-col max-md:px-7 max-md:pt-24 max-md:pb-10">
       <div className="flex flex-6 flex-col gap-7 max-md:gap-6">
         <span className="text-dark-orange border-dark-orange w-fit rounded-full border px-3 py-1.5 font-medium">
           {heroData?.ppdbYear ?? "PPDB Telah Dibuka!"}
