@@ -19,7 +19,7 @@ export default function NewsSection({ news }: NewsSectionProps) {
   return (
     <section
       id="news"
-      className="flex min-h-[50vh] flex-col gap-4 px-18 py-40 max-md:px-7 max-md:py-30"
+      className="flex min-h-[50vh] flex-col gap-4 px-18 py-10 max-md:px-7 max-md:py-6"
     >
       <div className="flex h-full w-full items-end justify-between gap-10 max-lg:flex-col max-lg:items-start">
         <div className="flex flex-col gap-4">

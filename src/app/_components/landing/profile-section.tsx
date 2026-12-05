@@ -20,7 +20,7 @@ export default function ProfileSection({
   return (
     <section
       id="tentang-kami"
-      className="mb-32 flex w-full flex-col items-center justify-center gap-4 px-18 max-md:px-7 max-md:py-30"
+      className="mb-32 flex w-full flex-col items-center justify-center gap-4 px-18 max-md:px-7 max-md:py-10"
     >
       <span className="font-outfit text-dark-orange flex w-full items-center justify-center gap-2 font-semibold">
         <CircleStar />
