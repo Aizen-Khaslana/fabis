@@ -1,5 +1,13 @@
 import type React from "react";
-import { ArchiveX, CircleStar } from "lucide-react";
+import {
+  ArchiveX,
+  BookOpen,
+  CircleStar,
+  Compass,
+  HeartHandshake,
+  Award,
+  ShieldCheck
+} from "lucide-react";
 import Image from "next/image";
 
 export interface SchoolInfoItems {
@@ -12,6 +20,33 @@ interface ProfileSectionProps {
   facilitiesDesc?: string;
   schoolFacilities: SchoolInfoItems[];
 }
+
+const profilePillars = [
+  {
+    icon: Compass,
+    iconBg: "bg-[#006384]/15 text-[#006384]",
+    title: "Tauhid",
+    desc: "Menguatkan pondasi iman, aqidah, dan ibadah berdasarkan Al-Qur'an dan As-Sunnah sesuai pemahaman salafush shalih.",
+  },
+  {
+    icon: BookOpen,
+    iconBg: "bg-[#006384]/15 text-[#006384]",
+    title: "Al-Qur'an",
+    desc: "Menumbuhkan kecintaan terhadap Al-Qur'an melalui pembelajaran tahsin dan talaqqi, bacaan yang baik, serta target hafalan minimal dua juz mutqin.",
+  },
+  {
+    icon: HeartHandshake,
+    iconBg: "bg-[#8C4B00]/15 text-[#8C4B00]",
+    title: "Akhlak",
+    desc: "Membentuk kebiasaan beribadah dan berakhlak sesuai sunnah Rasulullah ﷺ, serta menanamkan nilai-nilai akhlak melalui hafalan 30 hadits pilihan.",
+  },
+  {
+    icon: Award,
+    iconBg: "bg-sky-400/30 text-sky-700",
+    title: "Kepemimpinan",
+    desc: "Mengembangkan jiwa kepemimpinan, tanggung jawab, dan keterampilan abad ke-21 melalui pembelajaran berpikir kritis, kreativitas, kolaborasi, dan komunikasi.",
+  },
+];
 
 export default function ProfileSection({
   facilitiesDesc = "Dirancang untuk menunjang kenyamanan belajar, ibadah, dan tumbuh kembang fisik santri",
@@ -38,6 +73,30 @@ export default function ProfileSection({
         berkomitmen mencetak generasi muda bertakwa, berakhlak mulia, dan unggul
         dalam akademik.
       </p>
+
+      <div className="mt-8 grid w-full grid-cols-4 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1">
+        {profilePillars.map((item) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={item.title}
+              className="flex flex-col items-start gap-3 rounded-2xl border border-dark-greenblue/20 bg-dark-greenblue/20 p-6"
+            >
+              <div
+                className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.iconBg}`}
+              >
+                <Icon className="h-5 w-5" />
+              </div>
+              <h3 className="font-bricolage text-dark-greenblue text-lg font-bold">
+                {item.title}
+              </h3>
+              <p className="font-outfit text-text text-sm leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+          );
+        })}
+      </div>
 
       <div className="mt-10 flex w-full flex-col items-start justify-start gap-3">
         <h3 className="font-bricolage text-dark-greenblue max-w-200 text-center text-4xl font-bold">
