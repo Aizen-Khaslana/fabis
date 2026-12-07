@@ -15,7 +15,7 @@ interface LocationSectionProps {
 export default function LocationSection({
   schoolInfo,
 }: LocationSectionProps) {
-  const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.1080068671213!2d107.5876296696549!3d-6.877661698293992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e760fc4d1ba5%3A0x36d49ff2e3f5c045!2sFathul%20Baari%20Islamic%20School!5e0!3m2!1sid!2sid!4v1794144250595!5m2!1sid!2sid";
+  const MAP_EMBED_URL = "https://maps.google.com/maps?q=-6.8853493,107.5911829&z=17&output=embed";
 
   return (
     <section id="location" className="flex scroll-mt-24 flex-col gap-4 px-18 pt-12 pb-20 max-md:px-7 max-md:pt-8 max-md:pb-12">
