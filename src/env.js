@@ -15,7 +15,7 @@ export const env = createEnv({
     GOOGLE_CLIENT_SECRET: z.string(),
     DATABASE_URL: z.string().url(),
     TURSO_AUTH_TOKEN: z.string(),
-    GITHUB_TOKEN: z.string(),
+    GITHUB_TOKEN: z.string().optional(),
     NODE_ENV: z
       .enum(["development", "test", "production"])
       .default("development"),
