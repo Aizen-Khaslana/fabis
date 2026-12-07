@@ -1,5 +1,5 @@
 import type React from "react";
-import { MapPinned } from "lucide-react";
+import { MapPinned, ExternalLink, Navigation } from "lucide-react";
 
 export interface SchoolInfoItems {
   icon: React.ReactNode;
@@ -45,6 +45,35 @@ export default function LocationSection({
           title="Lokasi Sekolah FABIS"
           className="h-full w-full z-0"
         />
+
+        <div className="font-outfit absolute top-3 left-3 z-10 flex max-w-65 flex-col gap-2 rounded-xl border border-zinc-100 bg-white p-4 shadow-md sm:top-4 sm:left-4 sm:max-w-77.5">
+          <h3 className="font-bricolage text-sm font-bold text-zinc-900 sm:text-base">
+            Fathul Baari Islamic School
+          </h3>
+          <p className="text-xs leading-relaxed text-zinc-600">
+            Jl. Cipedes Tengah No. 98, Cipedes, Sukajadi, Kota Bandung, Jawa Barat.
+          </p>
+          <div className="mt-1 flex items-center gap-2">
+            <a
+              href="https://maps.google.com/?q=-6.8853493,107.5911829"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1a73e8] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1557b0]"
+            >
+              <ExternalLink className="size-3.5" />
+              Buka di Maps
+            </a>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=-6.8853493,107.5911829"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Petunjuk arah ke Fathul Baari Islamic School"
+              className="inline-flex size-8 items-center justify-center rounded-full bg-zinc-100 text-[#1a73e8] transition-colors hover:bg-zinc-200"
+            >
+              <Navigation className="size-3.5" />
+            </a>
+          </div>
+        </div>
       </div>
 
       <div className="flex w-full gap-3 max-sm:flex-col">

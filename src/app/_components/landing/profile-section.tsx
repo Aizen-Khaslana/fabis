@@ -5,8 +5,7 @@ import {
   CircleStar,
   Compass,
   HeartHandshake,
-  Award,
-  ShieldCheck
+  Award, 
 } from "lucide-react";
 import Image from "next/image";
 
@@ -80,14 +79,14 @@ export default function ProfileSection({
           return (
             <div
               key={item.title}
-              className="flex flex-col items-start gap-3 rounded-2xl border border-dark-greenblue/20 bg-dark-greenblue/20 p-6"
+              className="flex flex-col items-start gap-3 rounded-2xl border border-dark-greenblue/20 bg-dark-greenblue/10 p-6"
             >
               <div
                 className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.iconBg}`}
               >
                 <Icon className="h-5 w-5" />
               </div>
-              <h3 className="font-bricolage text-dark-greenblue text-lg font-bold">
+              <h3 className="font-bricolage text-dark-greenblue text-xl font-bold">
                 {item.title}
               </h3>
               <p className="font-outfit text-text text-sm leading-relaxed">
