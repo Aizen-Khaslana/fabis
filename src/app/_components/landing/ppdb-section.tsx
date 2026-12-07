@@ -11,6 +11,8 @@ interface PpdbItems {
   id: string;
   title: string;
   description: string;
+  startDate?: Date | string | null;
+  endDate?: Date | string | null;
   color: string;
   isActive: boolean;
 }
@@ -24,6 +26,15 @@ interface PpdbSectionProps {
   ppdb: PpdbItems[];
   persyaratanSantri: string[];
   settings?: SettingItems | null;
+}
+
+function formatDate(date?: Date | string | null) {
+  if (!date) return null;
+  return new Date(date).toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 export default function PpdbSection({
@@ -85,11 +96,19 @@ export default function PpdbSection({
             >
               {item.id}
             </div>
-            <div className="flex flex-col gap-2">
-              <h4 className="font-bricolage text-xl font-medium">
-                {item.title}
-              </h4>
-              <p className="text-text text-md">{item.description}</p>
+            <div className="flex flex-col h-full gap-6 justify-between">
+              <div className="gap-2 flex flex-col">
+                <h4 className="font-bricolage text-xl font-medium">
+                  {item.title}
+                </h4>
+                <p className="text-text text-md">{item.description}</p>
+              </div>
+
+              {(item.startDate || item.endDate) && (
+                <span className="text-black/60 text-sm">
+                  {formatDate(item.startDate)} - {formatDate(item.endDate)}
+                </span>
+              )}
             </div>
           </div>
         ))}
