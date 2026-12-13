@@ -8,6 +8,7 @@ interface InformationItem {
   title: string;
   description: string;
   icon: LucideIcon;
+  href: string;
 }
 
 const informationItems: InformationItem[] = [
@@ -15,16 +16,19 @@ const informationItems: InformationItem[] = [
     title: "Hero Section",
     description: "Tahun PPDB, deskripsi, dan gambar utama.",
     icon: FolderPen,
+    href: "/dashboard/information#hero-section",
   },
   {
     title: "Profil Lembaga & Fasilitas Sekolah",
     description: "Profil, foto, dan deskripsi fasilitas sekolah.",
     icon: FolderPen,
+    href: "/dashboard/information#facility-section",
   },
   {
     title: "Informasi & Pendaftaran Siswa Baru",
     description: "Tahapan, pamflet, dan formulir pendaftaran.",
     icon: GraduationCap,
+    href: "/dashboard/information#registration-section",
   },
 ];
 
@@ -61,7 +65,7 @@ export default function InformationSection() {
             </div>
 
             <Link
-              href="/dashboard/information"
+              href={item.href}
               onClick={startLoading}
               className="bg-greenblue hover:bg-dark-greenblue shrink-0 rounded-lg px-6 py-1.5 text-sm font-medium text-white inset-shadow-sm inset-shadow-indigo-200 transition"
             >

@@ -292,7 +292,10 @@ export default function SiliRegistrationSection({
   };
 
   return (
-    <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-12">
+    <div
+      id="registration-section"
+      className="grid w-full scroll-mt-24 grid-cols-1 items-start gap-6 lg:grid-cols-12"
+    >
       <form
         noValidate
         onSubmit={handleSubmit}

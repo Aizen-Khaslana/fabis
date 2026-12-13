@@ -274,7 +274,10 @@ export default function FacilitySection({
   };
 
   return (
-    <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-12">
+    <div
+      id="facility-section"
+      className="grid w-full scroll-mt-24 grid-cols-1 items-start gap-6 lg:grid-cols-12"
+    >
       <form
         noValidate
         onSubmit={handleSubmit}
