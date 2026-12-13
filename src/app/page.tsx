@@ -43,7 +43,7 @@ export default async function Home() {
     {
       icon: <Phone className="size-4.5" />,
       label: "Telepon Kantor",
-      desc: "0821-2889-221",
+      desc: "0812-1106-6905",
     },
     {
       icon: <Mail className="size-4.5" />,
