@@ -3,9 +3,10 @@ interface BannerSectionProps {
 }
 
 function resolveImageSrc(image: string | null) {
-  if (!image) return "/hero.png";
-  if (image.startsWith("http") || image.startsWith("/")) return image;
-  return `/${image}`;
+  const trimmed = image?.trim();
+  if (!trimmed) return "/hero.png";
+  if (trimmed.startsWith("http") || trimmed.startsWith("/")) return trimmed;
+  return `/${trimmed}`;
 }
 
 export default function BannerSection({ heroImage }: BannerSectionProps) {
@@ -30,7 +31,7 @@ export default function BannerSection({ heroImage }: BannerSectionProps) {
       <div className="hidden h-40 w-full shrink-0 overflow-hidden rounded-2xl bg-white/20 md:block md:w-80 lg:w-96">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/hero.png"
+          src={resolveImageSrc(heroImage)}
           alt="Faathul Baari Islamic School"
           className="h-full w-full object-cover"
         />
