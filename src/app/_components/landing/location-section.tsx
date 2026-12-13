@@ -5,7 +5,7 @@ export interface SchoolInfoItems {
   icon: React.ReactNode;
   label: string;
   desc: string;
-  desc2: string;
+  desc2?: string;
 }
 
 interface LocationSectionProps {
@@ -88,7 +88,9 @@ export default function LocationSection({
             </h4>
             <div className="flex flex-col">
               <p className="font-outfit text-text font-normal">{item.desc}</p>
-              <p className="font-outfit text-text font-normal">{item.desc2}</p>
+              {item.desc2 && (
+                <p className="font-outfit text-text font-normal">{item.desc2}</p>
+              )}
             </div>
           </div>
         ))}

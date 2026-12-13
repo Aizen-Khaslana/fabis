@@ -43,14 +43,12 @@ export default async function Home() {
     {
       icon: <Phone className="size-4.5" />,
       label: "Telepon Kantor",
-      desc: "(021) 8899-2345",
-      desc2: "0812-3456-7890 (WA)",
+      desc: "0821-2889-221",
     },
     {
       icon: <Mail className="size-4.5" />,
-      label: "Surel Resmi",
-      desc: "info@fabis.sch.id",
-      desc2: "ppdb@fabis.sch.id",
+      label: "E-mail Resmi",
+      desc: "fathulbaariislamicschool@gmail.com",
     },
   ];
 
